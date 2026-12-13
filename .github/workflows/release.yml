@@ -13,6 +13,8 @@ jobs:
     name: build Windows release
     runs-on: windows-latest
     steps:
+      # actions/checkout cannot handle the SHA-256 object format of this
+      # repository, so download the source tarball instead.
       - name: Fetch sources (SHA-256 repository)
         shell: bash
         run: |

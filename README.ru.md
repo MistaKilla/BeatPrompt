@@ -4,6 +4,11 @@
 
 [English](README.md) · **Русский**
 
+[![CI](https://github.com/MistaKilla/BeatPrompt/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/MistaKilla/BeatPrompt/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MistaKilla/BeatPrompt)](https://github.com/MistaKilla/BeatPrompt/releases/latest)
+
+**[Скачать последний релиз для Windows](https://github.com/MistaKilla/BeatPrompt/releases/latest)** — установщик или портативный exe.
+
 ![Таймлайн BeatPrompt](docs/screenshots/timeline.png)
 
 ![Выбранный сегмент и инспектор заметки](docs/screenshots/segment-note.png)

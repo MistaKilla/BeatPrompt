@@ -4,6 +4,11 @@ A lightweight, DAW-like timeline editor for annotating songs. Mark lip-sync, cam
 
 **English** · [Русская версия](README.ru.md)
 
+[![CI](https://github.com/MistaKilla/BeatPrompt/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/MistaKilla/BeatPrompt/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MistaKilla/BeatPrompt)](https://github.com/MistaKilla/BeatPrompt/releases/latest)
+
+**[Download the latest Windows release](https://github.com/MistaKilla/BeatPrompt/releases/latest)** — installer or portable exe.
+
 ![BeatPrompt timeline](docs/screenshots/timeline.png)
 
 ![Segment selected with the note inspector](docs/screenshots/segment-note.png)

@@ -16,6 +16,8 @@ jobs:
     name: typecheck, tests, build
     runs-on: ubuntu-latest
     steps:
+      # The repository uses the SHA-256 object format, while actions/checkout
+      # initializes a SHA-1 repo and fails with "mismatched algorithms".
       - name: Fetch sources (SHA-256 repository)
         shell: bash
         run: |
