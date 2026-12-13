@@ -20,13 +20,18 @@ export function TimelineWorkspace() {
     const onWheel = (event: WheelEvent): void => {
       const audio = useAudioStore.getState();
       if (!audio.waveSurfer) return;
-      if (!event.ctrlKey && !event.metaKey && !event.shiftKey) return;
+
+      const isZoom = event.ctrlKey || event.metaKey;
+      // Trackpads and tilt wheels send horizontal deltas without Shift. Pan on
+      // those anywhere in the workspace, not just over the waveform.
+      const isHorizontalWheel = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (!isZoom && !event.shiftKey && !isHorizontalWheel) return;
 
       const rect = root.getBoundingClientRect();
       const offset = event.clientX - rect.left - TRACK_HEADER_WIDTH;
       const viewportWidth = Math.max(1, rect.width - TRACK_HEADER_WIDTH);
 
-      if (event.ctrlKey || event.metaKey) {
+      if (isZoom) {
         event.preventDefault();
         if (offset < 0) return;
         const zoom = useUiStore.getState().zoom;
@@ -36,7 +41,8 @@ export function TimelineWorkspace() {
       }
 
       event.preventDefault();
-      audio.waveSurfer.setScroll(audio.waveSurfer.getScroll() + event.deltaY + event.deltaX);
+      const delta = event.shiftKey ? event.deltaY + event.deltaX : event.deltaX;
+      audio.waveSurfer.setScroll(audio.waveSurfer.getScroll() + delta);
     };
 
     root.addEventListener('wheel', onWheel, { passive: false });

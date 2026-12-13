@@ -6,6 +6,7 @@ import { EmptyProjectState } from '@/components/EmptyProjectState';
 import { StatusBar } from '@/components/StatusBar';
 import { CustomTagDialog } from '@/components/editor/CustomTagDialog';
 import { SegmentInspector } from '@/components/editor/SegmentInspector';
+import { SeekBar } from '@/components/editor/SeekBar';
 import { TimelineWorkspace } from '@/components/editor/TimelineWorkspace';
 import { TransportBar } from '@/components/editor/TransportBar';
 import { useTimelineShortcuts } from '@/hooks/useTimelineShortcuts';
@@ -96,6 +97,7 @@ export default function App() {
         )}
       </main>
       {project ? <SegmentInspector /> : null}
+      {project ? <SeekBar /> : null}
       <StatusBar />
       <CustomTagDialog />
     </div>

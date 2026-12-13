@@ -128,4 +128,38 @@
   .kbd {
     @apply rounded border border-line bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-muted;
   }
+
+  .seekbar {
+    height: 6px;
+    border-radius: 9999px;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .seekbar:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+
+  .seekbar:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--bp-accent) 35%, transparent);
+  }
+
+  .seekbar::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--bp-panel);
+    border-radius: 9999px;
+    background: var(--bp-accent);
+  }
+
+  .seekbar::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--bp-panel);
+    border-radius: 9999px;
+    background: var(--bp-accent);
+  }
 }

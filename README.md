@@ -20,6 +20,7 @@ Steps 1–5 of [`TASK.md`](./TASK.md) are implemented:
 - Tauri v2 + React 19 + TypeScript + Vite + Tailwind CSS v4.
 - Native open dialog, scoped file-system access, dark theme by default (CSS-variable based, light theme already wired).
 - WaveSurfer waveform with transport, seeking, ruler, playhead and cursor-anchored `Ctrl + wheel` zoom.
+- Bottom seek bar for dragging through the song without hunting for the waveform.
 - Horizontal scroll/zoom synchronized across the waveform, ruler and every tag lane.
 - Tag lanes with presets and custom tags, segment recording via the two-step Spacebar flow.
 - Segment selection, edge resizing, deletion and a bottom inspector for notes.
@@ -59,8 +60,10 @@ installer under `src-tauri/target/release/bundle/nsis/`. Build with
 | `Esc` | Cancel recording, close the inspector, close menus |
 | `Ctrl`/`Cmd` + wheel | Zoom around the pointer |
 | `Shift` + wheel | Pan the timeline horizontally |
+| Horizontal wheel / trackpad tilt | Pan the timeline from anywhere in the workspace |
 | Wheel | Scroll the tag lanes vertically |
 | Click / drag the waveform | Seek the playhead |
+| Drag the bottom seek bar | Seek the playhead |
 | Click a tag lane | Select that track without moving the playhead |
 | Drag a segment edge | Resize the segment without moving the playhead |
 

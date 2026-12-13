@@ -1,6 +1,6 @@
 [package]
 name = "beatprompt"
-version = "0.1.0"
+version = "0.1.1"
 description = "BeatPrompt — annotate a song on a timeline and export AI-ready video prompts"
 authors = ["BeatPrompt contributors"]
 edition = "2021"
