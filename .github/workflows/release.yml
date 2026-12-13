@@ -1,0 +1,76 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: build Windows release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and tests
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build and publish release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'BeatPrompt ${{ github.ref_name }}'
+          releaseBody: |
+            ## BeatPrompt ${{ github.ref_name }}
+
+            Первый публичный релиз: разметка песни на таймлайне под генерацию видео-промптов.
+
+            ### Что внутри
+            - Волна на WaveSurfer: play/pause, перемотка только по волне, зум `Ctrl + wheel`.
+            - Дорожки тегов: Lip-sync, Camera Zoom, Camera Pan, Scene Cut, Action / Motion + свои теги.
+            - Два нажатия `Space` — сегмент от плейхеда до плейхеда, пока играет песня.
+            - Выделение, ресайз за края, удаление и заметка к каждому сегменту.
+            - Автосохранение `<song>.beatprompt.json` и `<song>.md` рядом с песней.
+
+            ### Установка
+            1. Скачай `BeatPrompt_*_x64-setup.exe` (или портативный `BeatPrompt-${{ github.ref_name }}-portable.exe`).
+            2. Запусти установщик и открой BeatPrompt.
+            3. Нажми **Open** и выбери mp3/wav.
+
+            Нужен Windows 10/11 x64 и WebView2 Runtime (обычно уже установлен). Файлы не подписаны сертификатом, поэтому SmartScreen может показать предупреждение — «Подробнее» → «Выполнить в любом случае».
+          releaseDraft: false
+          prerelease: false
+          args: --bundles nsis
+
+      - name: Copy portable executable
+        shell: pwsh
+        run: Copy-Item src-tauri/target/release/beatprompt.exe "BeatPrompt-${{ github.ref_name }}-portable.exe"
+
+      - name: Attach portable executable
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: BeatPrompt-${{ github.ref_name }}-portable.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
