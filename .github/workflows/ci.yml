@@ -16,9 +16,12 @@ jobs:
     name: typecheck, tests, build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
+      - name: Fetch sources (SHA-256 repository)
+        shell: bash
+        run: |
+          curl -fsSL "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/${GITHUB_SHA}" -o source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
+          rm source.tar.gz
 
       - uses: actions/setup-node@v4
         with:
@@ -41,9 +44,12 @@ jobs:
     name: rustfmt
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
+      - name: Fetch sources (SHA-256 repository)
+        shell: bash
+        run: |
+          curl -fsSL "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/${GITHUB_SHA}" -o source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
+          rm source.tar.gz
 
       - uses: dtolnay/rust-toolchain@stable
         with:
